@@ -5,7 +5,7 @@
 .vscode/
 .idea/
 
-# MkDocs (future)
+# Zensical (future)
 site/
 .cache/
 .venv/

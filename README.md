@@ -29,13 +29,25 @@ docs/
 - Add every new page to the index above
 - Nothing employer- or client-specific: genericize names, tenants, domains, and credentials before committing
 
-## Future state: MkDocs Material
+## Future state: Zensical site
 
-The goal is to publish this repo as a searchable docs site with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) on GitHub Pages. The `docs/` layout is already what MkDocs expects, so the migration is additive:
+**Goal:** publish this repo as a searchable, browsable docs site on GitHub Pages, while the Markdown files stay the single source of truth and keep reading fine directly on GitHub.
 
-1. Add `mkdocs.yml` at the repo root (`site_name`, `theme: name: material`, `nav`)
+**Why a static site generator:** the notes are already plain Markdown in a `docs/` tree. A generator adds search, navigation, and a clean reading experience (including on a phone) with no changes to how pages are written and no server to run.
+
+**Why [Zensical](https://zensical.org/) rather than MkDocs Material:** this plan originally named MkDocs Material, but Material is now in maintenance mode (security and critical fixes only, through November 2026). Zensical is its successor from the same team. It reads `mkdocs.yml` natively, is faster on rebuilds, and is where new development is happening. Starting on it avoids a migration later.
+
+**Caveat:** Zensical is young (0.0.x releases) and not yet at full feature parity with MkDocs plugins. That is fine for plain Markdown notes; pin the version in CI so builds stay reproducible.
+
+**Steps** (additive, nothing existing moves):
+
+1. Run `zensical new` (or hand-write the config) to add the project config at the repo root with `site_name` and `nav`
 2. Optionally add `docs/index.md` as the site home page (this README's index can move there)
-3. Add a GitHub Actions workflow that runs `mkdocs gh-deploy --force` on push to `main`
-4. Enable GitHub Pages from the `gh-pages` branch
+3. Add `.github/workflows/docs.yml` that runs `zensical build --clean` and deploys `site/` with the official Pages actions (see the [publishing docs](https://zensical.org/docs/publish-your-site/))
+4. In the repo settings, set Pages source to **GitHub Actions**
 
 Until then, everything reads fine directly on GitHub.
+
+### Possible later: a blog
+
+If a blog is ever wanted, keep it separate from these docs and build it with [Hugo](https://gohugo.io/) in its own repo, with its own Pages site. Zensical is built for documentation (nav tree, search), while Hugo is built for chronological content (posts, tags, RSS, archives) and ships as a single binary with no Python needed. Same Markdown, different tool for a different job. [Astro](https://astro.build/) is the main alternative if a more custom design is wanted.
